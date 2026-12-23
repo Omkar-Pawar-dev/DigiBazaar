@@ -19,6 +19,7 @@ Built with **Node.js**, **Express**, **EJS**, and **MySQL**.
 
 DigiBazaar is an e-commerce web app with a customer storefront and a role-protected admin area. Browse and filter a product catalog, manage a cart, place orders, and handle catalog and order operations from the admin dashboard.
 
+DigiBazaar is a full-stack e-commerce web application developed with Node.js, Express.js, and MySQL, supporting role-based access control and PayPal Sandbox checkout flows.
 ## Features
 
 - Product catalog with search, category filters, sorting, and price ranges
