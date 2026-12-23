@@ -98,24 +98,7 @@ Open [http://localhost:3000](http://localhost:3000). Set `PORT` in `.env` to use
 └── views/                 # EJS pages and shared partials
 ```
 
-## Upload this project to GitHub
 
-Create an **empty** repository on GitHub (do not initialize it with a README), then from this project directory run:
-
-```bash
-git add .
-git status
-```
-
-Check that `.env`, `node_modules/`, and `user_details.txt` are **not** staged. Then commit and push, replacing the URL with your repository's URL:
-
-```bash
-git commit -m "Prepare DigiBazaar for GitHub"
-git remote add origin https://github.com/<your-username>/digibazaar.git
-git push -u origin main
-```
-
-If GitHub suggests a different remote URL, use that URL. Never push passwords, API keys, real user data, or `.env` files.
 
 ## License
 
