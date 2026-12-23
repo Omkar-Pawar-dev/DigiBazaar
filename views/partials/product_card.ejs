@@ -1,0 +1,62 @@
+<% 
+  // Pre-calculate cart status to keep the template clean
+  const cartItem = (session && session.cart) ? session.cart.find(i => i.id == product.id) : null; 
+%>
+
+<div class="card h-100 border-0 shadow-sm product-card">
+    <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">New</div>
+
+    <a href="/product/<%= product.id %>" class="text-center bg-white rounded-top d-flex align-items-center justify-content-center p-3 product-image-container" style="height: 200px;">
+        <img src="<%= product.image_url %>" 
+             alt="<%= product.name %>" 
+             class="img-fluid" 
+             style="max-height: 100%; object-fit: contain;" />
+    </a>
+
+    <div class="card-body p-4 text-center">
+        <a href="/product/<%= product.id %>" class="text-decoration-none text-dark">
+            <h5 class="fw-bolder mb-2 hover-text-primary text-truncate">
+                <%= product.name %>
+            </h5>
+        </a>
+        <div class="fs-5 text-primary fw-bold mb-2">
+            ₹<%= product.price.toLocaleString('en-IN') %>
+        </div>
+        <p class="text-muted small text-truncate-2 mb-0">
+            <%= product.description %>
+        </p>
+    </div>
+
+    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+        <div class="d-grid gap-2">
+            <a href="/cart/checkout?buyNow=<%= product.id %>" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-lightning-fill me-1"></i>Buy Now
+            </a>
+
+            <div id="btn-container-<%= product.id %>" class="w-100">
+                <% if (cartItem) { %>
+                    <div class="input-group input-group-sm w-100">
+                        <button class="btn btn-outline-secondary px-3" 
+                                type="button" 
+                                aria-label="Decrease quantity"
+                                onclick="updateCart(<%= product.id %>, 'remove')">-</button>
+                        
+                        <span class="form-control text-center fw-bold bg-white">
+                            <%= cartItem.quantity %>
+                        </span>
+
+                        <button class="btn btn-outline-secondary px-3" 
+                                type="button" 
+                                aria-label="Increase quantity"
+                                onclick="updateCart(<%= product.id %>, 'add')">+</button>
+                    </div>
+                <% } else { %>
+                    <button class="btn btn-outline-dark btn-sm rounded-pill w-100" 
+                            onclick="updateCart(<%= product.id %>, 'add')">
+                        <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                    </button>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>

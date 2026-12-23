@@ -1,0 +1,74 @@
+<footer class="footer mt-auto py-4 bg-light border-top">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-2">
+                    <i class="bi bi-shop text-info me-2 fs-5"></i>
+                    <span class="fw-bold text-dark">DigiBazaar</span>
+                </div>
+                <span class="text-muted">© 2026 <strong>DigiBazaar</strong></span>
+                <p class="small text-secondary mb-0">Your Semester 4 Project</p>
+            </div>
+
+            <div class="col-md-6 text-center text-md-end">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item"><a href="#" class="text-decoration-none text-muted small">
+                        <i class="bi bi-shield-check me-1"></i>Privacy Policy
+                    </a></li>
+                    <li class="list-inline-item"><a href="#" class="text-decoration-none text-muted small">
+                        <i class="bi bi-file-text me-1"></i>Terms
+                    </a></li>
+                    <li class="list-inline-item"><a href="#" class="text-decoration-none text-muted small">
+                        <i class="bi bi-envelope me-1"></i>Contact
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="mainToast" class="toast align-items-center border-0 text-black shadow" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMsg"></div>
+                <button type="button" class="btn-close btn-close-black me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const showToast = (message, type = 'success') => {
+            const toastEl = document.getElementById('mainToast');
+            const msgEl = document.getElementById('toastMsg');
+            const toast = new bootstrap.Toast(toastEl);
+
+            toastEl.className = `toast align-items-center border-0 text-white shadow bg-${type}`;
+            msgEl.innerText = message;
+            toast.show();
+        };
+
+        // Check for messages in URL (for Login/Logout/Redirects)
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('msg')) {
+                const msg = params.get('msg');
+                // Inside your footer.ejs <script>
+                const msgs = {
+                    'logged_in': ['Welcome back! 👋', 'success'],
+                    'logged_out': ['Logged out successfully.', 'dark'],
+                    'signed_up': ['Account created! Please log in. ✨', 'info'],
+                    'added': ['🛒 Item added to cart!', 'success'],
+                    'product_updated': ['Product updated successfully.', 'success'],
+                    'product_added': ['New product in stock!', 'success'],
+                    'status_updated': ['Order status updated.', 'success'],
+                };
+                if (msgs[msg]) showToast(msgs[msg][0], msgs[msg][1]);
+            }
+        });
+    </script>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

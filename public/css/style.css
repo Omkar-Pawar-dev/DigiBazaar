@@ -1,0 +1,1194 @@
+/* ============================================================
+   DigiBazaar — Premium Redesign
+   Aesthetic: Dark luxury commerce with amber gold accents
+   Font pairing: Playfair Display (headings) + DM Sans (body)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── 1. Design Tokens ────────────────────────────────────── */
+:root {
+    /* Core palette */
+    --primary: #D4A853;
+    /* Keep the Gold */
+    --primary-hover: #B8923E;
+    --primary-light: rgba(212, 168, 83, 0.08);
+    --primary-glow: rgba(212, 168, 83, 0.15);
+
+    --surface-1: #FAF9F6;
+    /* Off-white / Cream background */
+    --surface-2: #FFFFFF;
+    /* Pure white cards */
+    --surface-3: #F2F0EA;
+    /* Slightly darker cream for raised elements */
+    --surface-4: #E5E1D8;
+    /* Soft borders */
+
+    --text-primary: #2A2825;
+    /* Deep charcoal/brown (Avoid pure black) */
+    --text-secondary: #7A746E;
+    /* Muted warm grey */
+    --text-accent: var(--primary);
+
+    /* Semantic */
+    --success: #4CAF82;
+    --danger: #E05454;
+    --warning: #F0A020;
+    --info: #6BA8D4;
+
+    /* Spacing & shape */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.15);
+    --shadow-gold: 0 8px 32px rgba(212, 168, 83, 0.15);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 150ms;
+    --duration-base: 260ms;
+    --duration-slow: 420ms;
+}
+
+/* ── 2. Reset & Base ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    background-color: var(--surface-1);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Override Bootstrap's light background */
+.bg-light {
+    background-color: var(--surface-3) !important;
+}
+
+.bg-white {
+    background-color: var(--surface-2) !important;
+}
+
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.border-light,
+.border-top {
+    border-color: var(--surface-4) !important;
+}
+
+/* ── 3. Typography ───────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ── 4. Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-4);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* ── 5. Layout ───────────────────────────────────────────── */
+.container {
+    max-width: 1200px;
+}
+
+/* ── 6. Navbar ───────────────────────────────────────────── */
+.navbar {
+    background-color: rgba(250, 249, 246, 0.85) !important;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--surface-4);
+    padding: 0.9rem 0;
+    transition: background var(--duration-base) ease;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand .bi-shop {
+    color: var(--primary) !important;
+}
+
+.navbar-brand .brand-text {
+    background: linear-gradient(135deg, var(--primary) 0%, #F5D48A 50%, var(--primary-hover) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-secondary) !important;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary) !important;
+    background: var(--primary-light);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--surface-4);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.6rem;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(42,40,37,0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Cart badge */
+.badge.bg-danger {
+    background: var(--primary) !important;
+    color: var(--surface-1) !important;
+    font-weight: 700;
+    font-size: 0.6rem;
+}
+
+/* User dropdown button */
+.btn.btn-outline-info {
+    background: transparent;
+    border-color: var(--surface-4);
+    color: var(--text-primary) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 1rem;
+    transition: all var(--duration-base) ease;
+}
+
+.btn.btn-outline-info:hover {
+    border-color: var(--primary);
+    color: var(--primary) !important;
+    background: var(--primary-light);
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+    background-color: var(--surface-2);
+    border: 1px solid var(--surface-4);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+    animation: dropIn var(--duration-base) var(--ease-out);
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dropdown-item {
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+    transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.dropdown-item:hover {
+    background: var(--primary-light);
+    color: var(--text-primary);
+}
+
+.dropdown-item.fw-bold {
+    color: var(--primary);
+}
+
+.dropdown-item.text-danger {
+    color: var(--danger) !important;
+}
+
+.dropdown-item.text-danger:hover {
+    background: rgba(224, 84, 84, 0.12);
+}
+
+.dropdown-divider {
+    border-color: var(--surface-4);
+    margin: 0.3rem 0;
+}
+
+/* ── 7. Hero / Jumbotron ─────────────────────────────────── */
+.jumbotron {
+    position: relative;
+    background: linear-gradient(135deg, #FAF9F6 0%, #FFFBF2 50%, #F5F1E8 100%) !important;
+    border: none;
+    border-radius: 0 !important;
+    padding: 5rem 2rem 5.5rem !important;
+    margin-bottom: 3rem !important;
+    overflow: hidden;
+    box-shadow: none !important;
+    text-align: center;
+}
+
+/* Ambient glow behind */
+.jumbotron::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 168, 83, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Subtle grid texture */
+.jumbotron::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--surface-4) 1px, transparent 1px),
+        linear-gradient(90deg, var(--surface-4) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.jumbotron h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-family: 'Playfair Display', serif;
+    color: var(--text-primary) !important;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.75rem;
+}
+
+.jumbotron h1 span,
+.jumbotron strong {
+    background: linear-gradient(135deg, var(--primary) 0%, #F5D48A 50%, var(--primary-hover) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.jumbotron p {
+    font-size: 1.05rem;
+    color: var(--text-secondary) !important;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2rem;
+}
+
+/* Hero search bar */
+.jumbotron .input-group {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-gold);
+    border: 1px solid rgba(212, 168, 83, 0.35);
+}
+
+.jumbotron .input-group-text {
+    background: var(--surface-2);
+    border: none;
+    color: var(--text-secondary);
+}
+
+.jumbotron .form-control {
+    background: var(--surface-2);
+    border: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.jumbotron .form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.jumbotron .form-control:focus {
+    background: var(--surface-2);
+    box-shadow: none;
+    color: var(--text-primary);
+}
+
+.jumbotron .btn-primary {
+    background: var(--primary);
+    border: none;
+    color: var(--surface-1);
+    font-weight: 600;
+}
+
+.jumbotron .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: none;
+}
+
+.jumbotron .btn-info {
+    background: var(--surface-3);
+    border: none;
+    color: var(--text-secondary);
+}
+
+.jumbotron .btn-info:hover {
+    color: var(--text-primary);
+    background: var(--surface-4);
+}
+
+/* ── 8. Filter Bar ───────────────────────────────────────── */
+.card.border-0.shadow-sm.rounded-4 {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--surface-4) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+.form-label {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.form-select,
+.form-control {
+    background-color: var(--surface-3);
+    border-color: var(--surface-4);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+    background-color: var(--surface-3);
+    border-color: var(--primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.form-select option {
+    background: var(--surface-2);
+}
+
+.input-group-text {
+    background: var(--surface-3);
+    border-color: var(--surface-4);
+    color: var(--text-secondary);
+}
+
+/* ── 9. Section Headings ─────────────────────────────────── */
+#display-title {
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+/* ── 10. Product Cards ───────────────────────────────────── */
+.product-card {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-4) !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden;
+    transition: transform var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(212, 168, 83, 0.2) !important;
+    border-color: rgba(212, 168, 83, 0.35) !important;
+}
+
+/* "New" badge */
+.product-card .badge.bg-dark {
+    background: var(--primary) !important;
+    color: var(--surface-1) !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3em 0.7em;
+    border-radius: var(--radius-pill);
+}
+
+/* Image area */
+.product-image-container,
+.product-card a.text-center {
+    background: var(--surface-3) !important;
+    border-bottom: 1px solid var(--surface-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem !important;
+    height: 210px !important;
+}
+
+.product-card img {
+    transition: transform var(--duration-slow) var(--ease-out);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.product-card .card-body {
+    padding: 1.2rem 1.25rem 0.5rem !important;
+}
+
+.product-card .card-title,
+.product-card h5.fw-bolder {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.product-card .fs-5.text-primary,
+.product-card .card-text {
+    color: var(--primary) !important;
+    font-weight: 700;
+    font-size: 1.1rem !important;
+    letter-spacing: -0.3px;
+}
+
+.product-card p.text-muted.small {
+    font-size: 0.8rem;
+    color: var(--text-secondary) !important;
+    line-height: 1.5;
+}
+
+.product-card .card-footer {
+    background: transparent !important;
+    border-top: 1px solid var(--surface-4) !important;
+    padding: 1rem 1.25rem 1.25rem !important;
+}
+
+/* ── 11. Buttons ─────────────────────────────────────────── */
+.btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-pill);
+    padding: 0.55rem 1.4rem;
+    transition: all var(--duration-base) var(--ease-out);
+    border-width: 1.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #2A2825 !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-gold);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-outline-dark {
+    border-color: var(--surface-4);
+    color: var(--text-primary) !important;
+    background: transparent;
+}
+
+.btn-outline-dark:hover {
+    background: var(--surface-3);
+    border-color: var(--text-secondary);
+    color: var(--text-primary) !important;
+}
+
+.btn-outline-secondary {
+    border-color: var(--surface-4);
+    color: var(--text-secondary) !important;
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--surface-3);
+    border-color: var(--surface-4);
+    color: var(--text-primary) !important;
+}
+
+.btn-info {
+    background: rgba(107, 168, 212, 0.15);
+    border-color: rgba(107, 168, 212, 0.3);
+    color: var(--info) !important;
+}
+
+.btn-info:hover {
+    background: rgba(107, 168, 212, 0.25);
+    color: var(--info) !important;
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+}
+
+.btn-lg {
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+}
+
+/* Sign up pill in nav */
+.btn.btn-info.btn-sm.rounded-pill.fw-bold {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--surface-1) !important;
+    font-weight: 700;
+}
+
+.btn.btn-info.btn-sm.rounded-pill.fw-bold:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: var(--shadow-gold);
+}
+
+/* ── 12. Cards (generic) ─────────────────────────────────── */
+.card {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-4);
+    border-radius: var(--radius-md);
+    color: #2A2825 !important;
+}
+
+.card.border-0 {
+    border: none !important;
+}
+
+.card.shadow-sm,
+.card.shadow {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* ── 13. Product Detail Page ─────────────────────────────── */
+.product-image-container {
+    background: var(--surface-2) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--surface-4);
+    padding: 2.5rem !important;
+    min-height: 360px;
+}
+
+/* In-stock badge override */
+.badge.bg-success-subtle {
+    background: rgba(76, 175, 130, 0.12) !important;
+    color: var(--success) !important;
+    border-color: rgba(76, 175, 130, 0.3) !important;
+}
+
+/* Breadcrumbs */
+.breadcrumb-item a {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--primary);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    color: var(--surface-4);
+}
+
+/* Info features block (warranty / delivery) */
+.border-top {
+    border-color: var(--surface-4) !important;
+}
+
+.small.text-muted i.text-success {
+    color: var(--success) !important;
+}
+
+.small.text-muted i.text-primary {
+    color: var(--primary) !important;
+}
+
+/* ── 14. Cart Page ───────────────────────────────────────── */
+.table {
+    color: var(--text-primary);
+    border-color: var(--surface-4);
+}
+
+.table thead th {
+    background: var(--surface-3);
+    color: var(--text-secondary);
+    border-color: var(--surface-4);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    border-color: var(--surface-4);
+    transition: background var(--duration-fast) ease;
+}
+
+.table tbody tr:hover {
+    background: var(--primary-light);
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-color: var(--surface-4);
+}
+
+.table-light {
+    background: var(--surface-3) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+/* Order summary card */
+.sticky-top.card {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-4);
+    border-radius: var(--radius-lg);
+}
+
+/* Target the specific flex container inside table cells */
+td.d-flex.justify-content-end.gap-2,
+td>.d-flex.justify-content-end.gap-2 {
+    display: inline-flex !important;
+    /* Forces the container to only be as wide as buttons */
+    width: auto !important;
+    min-width: max-content;
+    float: right;
+    /* Keeps them aligned to the right side of the cell */
+    border: none !important;
+    /* Ensures no weird borders from the flex override */
+    padding: 0.5rem !important;
+}
+
+/* Ensure buttons don't grow to fill space */
+.table td .btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap;
+}
+
+/* ── 15. Auth Pages (Login / Signup) ─────────────────────── */
+.card.shadow.border-0.rounded-4 {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-4) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.bi-person-circle.text-primary {
+    color: var(--primary) !important;
+}
+
+/* ── 16. Footer ──────────────────────────────────────────── */
+.footer {
+    background: var(--surface-2) !important;
+    border-top: 1px solid var(--surface-4) !important;
+    color: var(--text-secondary);
+    padding: 2.5rem 0;
+    margin-top: 5rem;
+}
+
+.footer .fw-bold {
+    color: var(--text-primary);
+}
+
+.footer .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.footer a {
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) ease;
+}
+
+.footer a:hover {
+    color: var(--primary);
+}
+
+.footer .bi-shop {
+    color: var(--primary) !important;
+}
+
+/* ── 17. Admin Sidebar ───────────────────────────────────── */
+.admin-sidebar {
+    background: var(--surface-2) !important;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--surface-4);
+    min-height: 80vh;
+}
+
+.admin-sidebar h4,
+.admin-content-heading,
+h1,
+h2,
+h3 {
+    color: var(--text-primary) !important;
+    opacity: 1 !important;
+}
+
+.admin-sidebar .nav-link {
+    color: var(--text-secondary) !important;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--duration-fast) ease;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: var(--text-primary) !important;
+    background: var(--primary-light) !important;
+    border-left: 2px solid var(--primary);
+    padding-left: calc(1rem + 2px) !important;
+}
+
+/* ── 18. Badges ──────────────────────────────────────────── */
+.badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.4em 0.8em;
+    border-radius: var(--radius-pill);
+}
+
+.badge.bg-primary {
+    background: var(--primary) !important;
+    color: var(--surface-1) !important;
+}
+
+.badge.bg-success {
+    background: rgba(76, 175, 130, 0.2) !important;
+    color: var(--success) !important;
+}
+
+.badge.bg-warning {
+    background: rgba(240, 160, 32, 0.2) !important;
+    color: var(--warning) !important;
+}
+
+.badge.bg-danger {
+    background: rgba(224, 84, 84, 0.2) !important;
+    color: var(--danger) !important;
+}
+
+.badge.bg-secondary {
+    background: var(--surface-3) !important;
+    color: var(--text-secondary) !important;
+}
+
+/* Order status */
+.status-pending {
+    background: rgba(240, 160, 32, 0.12);
+    color: var(--warning);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-paid {
+    background: rgba(76, 175, 130, 0.12);
+    color: var(--success);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-shipped {
+    background: rgba(107, 168, 212, 0.12);
+    color: var(--info);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-delivered {
+    background: rgba(212, 168, 83, 0.12);
+    color: var(--primary);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-cancelled {
+    background: rgba(224, 84, 84, 0.12);
+    color: var(--danger);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-returned {
+    background: rgba(155, 148, 144, 0.12);
+    color: var(--text-secondary);
+    border-radius: var(--radius-pill);
+    padding: 0.3em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ── 19. Alerts ──────────────────────────────────────────── */
+.alert {
+    border: none;
+    border-radius: var(--radius-md);
+    border-left: 3px solid currentColor;
+    background: var(--surface-2);
+    font-size: 0.875rem;
+}
+
+.alert-success {
+    border-left-color: var(--success);
+    color: var(--success);
+}
+
+.alert-danger {
+    border-left-color: var(--danger);
+    color: var(--danger);
+}
+
+.alert-warning {
+    border-left-color: var(--warning);
+    color: var(--warning);
+}
+
+.alert-info {
+    border-left-color: var(--info);
+    color: var(--info);
+}
+
+/* ── 20. Pagination ──────────────────────────────────────── */
+.page-link {
+    background: var(--surface-2);
+    border-color: var(--surface-4);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm) !important;
+    margin: 0 2px;
+    transition: all var(--duration-fast) ease;
+    font-size: 0.875rem;
+}
+
+.page-link:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.page-item.active .page-link {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: var(--surface-1) !important;
+    box-shadow: var(--shadow-gold);
+}
+
+/* ── 21. Modals ──────────────────────────────────────────── */
+.modal-content {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-4);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--surface-4);
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+}
+
+.btn-close {
+    filter: none;
+}
+
+/* ── 22. Toasts ──────────────────────────────────────────── */
+.toast {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--surface-4) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    font-size: 0.875rem;
+    color: black !important ;
+}
+
+.toast.bg-success {
+    border-left: 3px solid var(--success) !important;
+}
+
+.toast.bg-dark {
+    border-left: 3px solid var(--text-secondary) !important;
+}
+
+.toast.bg-info {
+    border-left: 3px solid var(--info) !important;
+}
+
+/* ── 23. List Groups ─────────────────────────────────────── */
+.list-group-item {
+    background: var(--surface-2);
+    border-color: var(--surface-4);
+    color: var(--text-primary);
+    transition: background var(--duration-fast) ease;
+}
+
+.list-group-item:hover {
+    background: var(--surface-3);
+}
+
+/* ── 24. Quantity stepper ────────────────────────────────── */
+.input-group .form-control.text-center {
+    background: var(--surface-3) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--surface-4) !important;
+    font-weight: 700;
+}
+
+/* ── 25. Animations ──────────────────────────────────────── */
+.fade-in {
+    animation: fadeUp var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger product cards */
+#product-grid .col:nth-child(1) .product-card {
+    animation-delay: 0ms;
+}
+
+#product-grid .col:nth-child(2) .product-card {
+    animation-delay: 60ms;
+}
+
+#product-grid .col:nth-child(3) .product-card {
+    animation-delay: 120ms;
+}
+
+#product-grid .col:nth-child(4) .product-card {
+    animation-delay: 180ms;
+}
+
+#product-grid .col:nth-child(5) .product-card {
+    animation-delay: 240ms;
+}
+
+#product-grid .col:nth-child(6) .product-card {
+    animation-delay: 300ms;
+}
+
+#product-grid .col:nth-child(7) .product-card {
+    animation-delay: 360ms;
+}
+
+#product-grid .col:nth-child(8) .product-card {
+    animation-delay: 420ms;
+}
+
+#product-grid .product-card {
+    animation: fadeUp var(--duration-slow) var(--ease-out) both;
+}
+
+/* ── 26. Utility Helpers ─────────────────────────────────── */
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rounded-4 {
+    border-radius: var(--radius-lg) !important;
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-xs) !important;
+}
+
+.shadow {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* ── 27. Empty State ─────────────────────────────────────── */
+.empty-state {
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: var(--surface-4);
+    margin-bottom: 1rem;
+}
+
+.empty-state h4 {
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+/* ── 28. Accordion (admin) ───────────────────────────────── */
+.accordion-item {
+    background: var(--surface-2);
+    border-color: var(--surface-4);
+    color: var(--text-primary);
+}
+
+.accordion-button {
+    background: var(--surface-3);
+    color: var(--text-primary);
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--primary-light);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.accordion-button::after {
+    filter: invert(1) brightness(0.7);
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* ── 29. Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+    .jumbotron h1 {
+        font-size: 2rem;
+    }
+
+    .jumbotron p {
+        font-size: 0.95rem;
+    }
+
+    .jumbotron {
+        padding: 3.5rem 1.5rem 4rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-card .card-body {
+        padding: 1rem !important;
+    }
+
+    .product-card .card-footer {
+        padding: 0.75rem 1rem 1rem !important;
+    }
+
+    #display-title {
+        font-size: 1.3rem;
+    }
+}

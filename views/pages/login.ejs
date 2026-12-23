@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            
+            <section class="card shadow border-0 rounded-4 flex-grow-1 fade-in">
+                <div class="card-body p-5">
+                    
+                    <header class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-person-circle text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="fw-bold">Welcome Back</h3>
+                        <p class="text-muted small">Sign in to your account</p>
+                    </header>
+
+                    <form action="/login" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label small fw-bold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input type="email" 
+                                       id="email"
+                                       name="email" 
+                                       class="form-control bg-light border-start-0" 
+                                       placeholder="name@example.com" 
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label small fw-bold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input type="password" 
+                                       id="password"
+                                       name="password" 
+                                       class="form-control bg-light border-start-0" 
+                                       placeholder="••••••••" 
+                                       required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <footer class="text-center mt-4 mb-0 small text-muted">
+                        Don't have an account? 
+                        <a href="/signup" class="text-primary fw-bold text-decoration-none">
+                            <i class="bi bi-person-plus me-1"></i>Sign Up
+                        </a>
+                    </footer>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

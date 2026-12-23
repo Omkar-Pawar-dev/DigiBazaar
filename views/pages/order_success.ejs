@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<div class="container py-5 text-center flex-grow-1 d-flex align-items-center justify-content-center">
+    <div class="card border-0 shadow-lg p-5 rounded-4 fade-in" style="max-width: 500px;">
+        <div class="mb-4">
+            <i class="bi bi-patch-check-fill text-success" style="font-size: 5rem;"></i>
+        </div>
+        <h1 class="fw-bold">Payment Successful!</h1>
+        <p class="text-muted">Order <strong>#<%= orderId %></strong> has been placed. Check your email for the receipt.</p>
+        <div class="d-grid gap-2 mt-4">
+            <a href="/" class="btn btn-primary rounded-pill py-2">
+                <i class="bi bi-shop me-2"></i>Continue Shopping
+            </a>
+            <a href="/profile" class="btn btn-outline-dark rounded-pill py-2">
+                <i class="bi bi-bag me-2"></i>View Orders
+            </a>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

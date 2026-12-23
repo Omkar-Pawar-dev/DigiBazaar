@@ -1,0 +1,65 @@
+<% 
+    // THE SURGICAL BUILDER
+    function buildUrl(pageNum) {
+        const params = new URLSearchParams();
+        
+        if (locals.filters) {
+            Object.entries(filters).forEach(([key, value]) => {
+                // Keep every filter (q, category, sort, prices) but swap the page
+                if (value && key !== 'page') {
+                    params.set(key, value);
+                }
+            });
+        }
+        
+        params.set('page', pageNum);
+        return (locals.basePath || '/') + '?' + params.toString();
+    }
+
+    // PAGINATION RANGE LOGIC
+    let delta = 2;
+    let left = currentPage - delta;
+    let right = currentPage + delta + 1;
+    let range = [];
+    let rangeWithDots = [];
+    let l;
+
+    for (let i = 1; i <= totalPages; i++) {
+        if (i == 1 || i == totalPages || (i >= left && i < right)) {
+            range.push(i);
+        }
+    }
+
+    for (let i of range) {
+        if (l) {
+            if (i - l === 2) { rangeWithDots.push(l + 1); } 
+            else if (i - l !== 1) { rangeWithDots.push('...'); }
+        }
+        rangeWithDots.push(i);
+        l = i;
+    }
+%>
+
+<% if (locals.totalPages && totalPages > 1) { %>
+<nav class="my-5 overflow-hidden">
+    <ul class="pagination justify-content-center shadow-sm flex-wrap fade-in">
+            <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+            <a class="page-link px-3" href="<%= buildUrl(currentPage - 1) %>" data-page="<%= currentPage - 1 %>">&laquo; Prev</a>
+        </li>
+
+        <% rangeWithDots.forEach(i => { %>
+            <% if (i === '...') { %>
+                <li class="page-item disabled"><span class="page-link border-0">...</span></li>
+            <% } else { %>
+                <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                    <a class="page-link px-3" href="<%= buildUrl(i) %>" data-page="<%= i %>"><%= i %></a>
+                </li>
+            <% } %>
+        <% }) %>
+
+        <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+            <a class="page-link px-3" href="<%= buildUrl(currentPage + 1) %>" data-page="<%= currentPage + 1 %>">Next &raquo;</a>
+        </li>
+    </ul>
+</nav>
+<% } %>

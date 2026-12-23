@@ -1,0 +1,101 @@
+<%- include('../partials/header') %>
+
+<main class="container my-5">
+    <header class="mb-4">
+        <h2 class="fw-bold">Your Shopping Cart</h2>
+    </header>
+
+    <% if (cart && cart.length > 0) { %>
+        <div class="row g-4">
+            <section class="col-lg-8 flex-grow-1">
+                <div class="card shadow-sm border-0 fade-in">
+                    <div class="table-responsive p-3">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col" class="text-center">Quantity</th>
+                                    <th scope="col" class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% cart.forEach(item => { %>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold text-dark"><%= item.name %></div>
+                                        </td>
+                                        <td>₹<%= item.price %></td>
+                                        <td style="width: 160px;">
+                                            <div class="input-group input-group-sm">
+                                                <button class="btn btn-outline-secondary" 
+                                                        onclick="updateCart(<%= item.id %>, 'remove')" 
+                                                        aria-label="Decrease quantity">-</button>
+                                                
+                                                <span class="form-control text-center bg-white"><%= item.quantity %></span>
+                                                
+                                                <button class="btn btn-outline-secondary" 
+                                                        onclick="updateCart(<%= item.id %>, 'add')" 
+                                                        aria-label="Increase quantity">+</button>
+                                            </div>
+                                        </td>
+                                        <td class="fw-bold text-primary text-end">
+                                            ₹<%= (item.price * item.quantity).toFixed(2) %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="col-lg-4">
+                <div class="card shadow-sm border-0 sticky-top fade-in" style="top: 2rem;">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-4">Order Summary</h5>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal</span>
+                            <span>₹<%= total.toFixed(2) %></span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Shipping</span>
+                            <span class="text-success fw-medium">FREE</span>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="h5 fw-bold">Total</span>
+                            <span class="h5 fw-bold text-primary">₹<%= total.toFixed(2) %></span>
+                        </div>
+                        
+                        <a href="/cart/checkout" class="btn btn-primary w-100 py-3 fw-bold shadow-sm">
+                            Proceed to Checkout
+                        </a>
+                        
+                        <div class="text-center mt-3">
+                            <a href="/" class="text-decoration-none small">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    <% } else { %>
+        <section class="text-center py-5 fade-in">
+            <div class="mb-4">
+                <i class="bi bi-cart-x display-1 text-muted opacity-50"></i>
+            </div>
+            <h3 class="fw-light">Your cart is feeling a bit light.</h3>
+            <p class="text-muted">Add some items to get started!</p>
+            <a href="/" class="btn btn-primary px-5 mt-2">
+                <i class="bi bi-shop me-2"></i>Start Shopping
+            </a>
+        </section>
+    <% } %>
+</main>
+
+<script src="/js/cart.js"></script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,84 @@
+<%- include('../../partials/header') %>
+
+<div class="container-fluid py-4 bg-light min-vh-100">
+    <div class="row px-lg-4">
+        
+        <aside class="col-md-3 col-lg-2 mb-4">
+            <%- include('../../partials/admin_sidebar') %>
+        </aside>
+
+        <main class="col-md-9 col-lg-10">
+            
+            <header class="row align-items-center mb-4">
+                <div class="col-md-4">
+                    <h2 class="fw-bold m-0">Categories</h2>
+                </div>
+                <div class="col-md-8">
+                    <div class="d-flex gap-2 justify-content-md-end mt-3 mt-md-0">
+                        <form action="/admin/categories" method="GET" class="d-flex gap-2 flex-grow-1 flex-md-grow-0">
+                            <input type="text" name="q" class="form-control" placeholder="Search categories..." value="<%= filters.q || '' %>">
+                            <button type="submit" class="btn btn-dark">Search</button>
+                        </form>
+                        <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                            <i class="bi bi-plus-lg me-1"></i> Add New
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="card border-0 shadow-sm rounded-4 fade-in">
+                <div class="list-group list-group-flush">
+                    <% if (categories && categories.length > 0) { %>
+                        <% categories.forEach(cat => { %>
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <span class="fw-bold text-dark">
+                                    <%= cat.name %>
+                                </span>
+                                
+                                <form action="/admin/categories/delete/<%= cat.id %>" method="POST" onsubmit="return confirm('Delete this category?')">
+                                    <button type="submit" class="btn btn-link text-danger p-0" title="Delete Category">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="list-group-item text-center py-5 text-muted">
+                            <i class="bi bi-folder2-open display-4 d-block mb-3 opacity-50"></i>
+                            No categories found.
+                        </div>
+                    <% } %>
+                </div>
+                
+                <% if (categories && categories.length > 0) { %>
+                    <div class="card-footer bg-white border-0 py-3">
+                        <%- include('../../partials/pagination') %>
+                    </div>
+                <% } %>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form action="/admin/categories/add" method="POST" class="modal-content border-0 shadow">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold" id="addCategoryModalLabel">Add Category</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="categoryName" class="form-label text-muted small">Category Name</label>
+                    <input type="text" id="categoryName" name="name" class="form-control" placeholder="e.g. Home Decor" required autofocus>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Create Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>

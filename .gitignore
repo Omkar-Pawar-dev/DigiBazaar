@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local personal data
+/user_details.txt
+
+# Logs and generated output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/coverage/
+/dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db

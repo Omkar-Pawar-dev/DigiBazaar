@@ -1,0 +1,19 @@
+{
+  "name": "digibazaar",
+  "version": "1.0.0",
+  "description": "Enhanced E-Commerce Web App",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dbseed": "node config/init_db.js && node config/seed.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.0.0",
+    "ejs": "^3.1.8",
+    "express": "^4.18.0",
+    "express-session": "^1.17.3",
+    "mysql2": "^3.0.0"
+  }
+}
